@@ -1,0 +1,4 @@
+[submodule "ros2_ws/src/ros1_bridge"]
+	path = ros2_ws/src/ros1_bridge
+	url = https://github.com/smith-doug/ros1_bridge
+	branch = action_bridge_humble
