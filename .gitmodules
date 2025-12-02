@@ -2,3 +2,6 @@
 	path = ros2_ws/src/ros1_bridge
 	url = https://github.com/smith-doug/ros1_bridge
 	branch = action_bridge_humble
+[submodule "ros2_ws/src/pymoveit2"]
+	path = ros2_ws/src/pymoveit2
+	url = https://github.com/AndrejOrsula/pymoveit2.git
