@@ -1,0 +1,499 @@
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'moveit_msgs'
+  ros1_message_name: 'MotionPlanRequest'
+  ros2_package_name: 'moveit_msgs' 
+  ros2_message_name: 'MotionPlanRequest'
+  fields_1_to_2:
+    workspace_parameters: 'workspace_parameters'
+    start_state: 'start_state'
+    goal_constraints: 'goal_constraints'
+    path_constraints: 'path_constraints'
+    trajectory_constraints: 'trajectory_constraints'
+    reference_trajectories: 'reference_trajectories'
+    pipeline_id: 'pipeline_id'
+    planner_id: 'planner_id'
+    group_name: 'group_name'
+    num_planning_attempts: 'num_planning_attempts'
+    allowed_planning_time: 'allowed_planning_time'
+    max_velocity_scaling_factor: 'max_velocity_scaling_factor'
+    max_acceleration_scaling_factor: 'max_acceleration_scaling_factor'
+    cartesian_speed_limited_link: 'cartesian_speed_end_effector_link'
+    max_cartesian_speed: 'max_cartesian_speed'
+
+# --- Rule 2: Detailed mapping for agent_msgs/Execute action ---
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'agent_msgs'
+  ros1_action_name: 'Execute'
+  ros2_package_name: 'agent_msgs'
+  ros2_action_name: 'Execute'
+  goal_fields_1_to_2:
+    invoker: 'invoker'
+    invoke_priority: 'invoke_priority'
+    hold_time: 'hold_time'
+    args: 'args'
+  result_fields_1_to_2:
+    result: 'result'
+    response: 'response'
+  feedback_fields_1_to_2:
+    progress: 'progress'
+    state: 'state'
+
+# --- Rule 3: Detailed mapping for agent_msgs/Control action ---
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'agent_msgs'
+  ros1_action_name: 'Control'
+  ros2_package_name: 'agent_msgs'
+  ros2_action_name: 'Control'
+  goal_fields_1_to_2:
+    command: 'command'
+  result_fields_1_to_2:
+    result: 'result'
+  feedback_fields_1_to_2:
+    progress: 'progress'
+
+# --- Rule 4: Detailed mapping for ros_alphadog/Do action ---
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_action_name: 'Do'
+  ros2_package_name: 'ros_alphadog'
+  ros2_action_name: 'Do'
+  goal_fields_1_to_2:
+    action_id: 'action_id'
+  result_fields_1_to_2:
+    result: 'result'
+  feedback_fields_1_to_2:
+    progress: 'progress'
+
+# --- Rule 5: Detailed mapping for ros_alphadog/AlphaNavigation action ---
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_action_name: 'AlphaNavigation'
+  ros2_package_name: 'ros_alphadog'
+  ros2_action_name: 'AlphaNavigation'
+  goal_fields_1_to_2:
+    goal: 'goal'
+  result_fields_1_to_2:
+    result: 'result'
+  feedback_fields_1_to_2:
+    feedback: 'feedback'
+
+# --- Rule 6: Detailed mapping for ros_alphadog/DeleteRecord action ---
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_action_name: 'DeleteRecord'
+  ros2_package_name: 'ros_alphadog'
+  ros2_action_name: 'DeleteRecord'
+  goal_fields_1_to_2:
+    action_id: 'action_id'
+  result_fields_1_to_2:
+    result: 'result'
+  feedback_fields_1_to_2:
+    reserved: 'reserved'
+
+# --- Rule 7: Detailed mapping for ros_alphadog/FinishRecord action ---
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_action_name: 'FinishRecord'
+  ros2_package_name: 'ros_alphadog'
+  ros2_action_name: 'FinishRecord'
+  goal_fields_1_to_2:
+    reserved: 'reserved'
+  result_fields_1_to_2:
+    result: 'result'
+  feedback_fields_1_to_2:
+    reserved: 'reserved'
+
+# # --- Rule 8: Detailed mapping for ros_alphadog/SaveRecord action ---
+# -
+#   enable_foreign_mappings: true
+#   ros1_package_name: 'ros_alphadog'
+#   ros1_action_name: 'SaveRecord'
+#   ros2_package_name: 'ros_alphadog'
+#   ros2_action_name: 'SaveRecord'
+#   goal_fields_1_to_2:
+#     name: 'name'
+#     save: 'save'
+#   result_fields_1_to_2:
+#     result: 'result'
+#     action_id: 'action_id'
+#   feedback_fields_1_to_2:
+#     reserved: 'reserved'
+
+# --- Rule 9: Detailed mapping for ros_alphadog/StartRecord action ---
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_action_name: 'StartRecord'
+  ros2_package_name: 'ros_alphadog'
+  ros2_action_name: 'StartRecord'
+  goal_fields_1_to_2:
+    reserved: 'reserved'
+  result_fields_1_to_2:
+    result: 'result'
+  feedback_fields_1_to_2:
+    reserved: 'reserved'
+
+# ros_alphadog Message Mappings
+#
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'ActuatorInfo'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'ActuatorInfo'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'AvailableActions'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'AvailableActions'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'BodyStatus'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'BodyStatus'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'BodyStatusStamped'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'BodyStatusStamped'
+# -
+#   enable_foreign_mappings: true
+#   ros1_package_name: 'ros_alphadog'
+#   ros1_message_name: 'BodyTrajectory'
+#   ros2_package_name: 'ros_alphadog'
+#   ros2_message_name: 'BodyTrajectory'
+# -
+#   enable_foreign_mappings: true
+#   ros1_package_name: 'ros_alphadog'
+#   ros1_message_name: 'BodyTrajectoryStamped'
+#   ros2_package_name: 'ros_alphadog'
+#   ros2_message_name: 'BodyTrajectoryStamped'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'BootUpState'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'BootUpState'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'DogCtrlConfig'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'DogCtrlConfig'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'DogCtrlConfigStamped'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'DogCtrlConfigStamped'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'DogCtrlLocomotionConfig'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'DogCtrlLocomotionConfig'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'DogCtrlState'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'DogCtrlState'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'DogCtrlStateStamped'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'DogCtrlStateStamped'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'ExtForceStatus'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'ExtForceStatus'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'ExtForceStatusStamped'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'ExtForceStatusStamped'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'FootStatus'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'FootStatus'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'GroundStatus'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'GroundStatus'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'GroundStatusStamped'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'GroundStatusStamped'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'HeightMap'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'HeightMap'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'JointsStatusStamped'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'JointsStatusStamped'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'JointStatus'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'JointStatus'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'LegStatus'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'LegStatus'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'RecordVideo'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'RecordVideo'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'RobotCtrlStatus'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'RobotCtrlStatus'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'RobotCtrlStatusStamped'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'RobotCtrlStatusStamped'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'RobotReady'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'RobotReady'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'RobotStatus'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'RobotStatus'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'RobotSystemInfo'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'RobotSystemInfo'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'RobotSystemInfoStamped'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'RobotSystemInfoStamped'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetBodyPosition'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetBodyPosition'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetCollisionProtect'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetCollisionProtect'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetControllerType'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetControllerType'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetDecelerate'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetDecelerate'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetDynamicParams'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetDynamicParams'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetFootHeight'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetFootHeight'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetFreeLeg'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetFreeLeg'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetFriction'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetFriction'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetGait'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetGait'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetGroundModel'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetGroundModel'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetJumpAngle'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetJumpAngle'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetJumpDistance'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetJumpDistance'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetLedScreen'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetLedScreen'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetModelScale'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetModelScale'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetRemoteControllerConfig'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetRemoteControllerConfig'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetRpy'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetRpy'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetSwayingDuration'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetSwayingDuration'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetSwingDuration'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetSwingDuration'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetSwingTrajType'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetSwingTrajType'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetUserMode'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetUserMode'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetVelocity'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetVelocity'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SetVelocityDecay'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SetVelocityDecay'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SpineSystemInfo'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SpineSystemInfo'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'SpineSystemInfoStamped'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'SpineSystemInfoStamped'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'TrackTrajectory'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'TrackTrajectory'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'UpdateHeightMap'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'UpdateHeightMap'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'Version'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'Version'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'Wifi'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'Wifi'
+# We are ignoring JointsActionNode and RobotTrajectory as they had issues before
+# -
+#   enable_foreign_mappings: true
+#   ros1_package_name: 'ros_alphadog'
+#   ros1_message_name: 'JointsActionNode'
+#   ros2_package_name: 'ros_alphadog'
+#   ros2_message_name: 'JointsActionNode'
+# -
+#   enable_foreign_mappings: true
+#   ros1_package_name: 'ros_alphadog'
+#   ros1_message_name: 'RobotTrajectory'
+#   ros2_package_name: 'ros_alphadog'
+#   ros2_message_name: 'RobotTrajectory'
+-
+  enable_foreign_mappings: true
+  ros1_package_name: 'ros_alphadog'
+  ros1_message_name: 'TestSimple'
+  ros2_package_name: 'ros_alphadog'
+  ros2_message_name: 'TestSimple'
