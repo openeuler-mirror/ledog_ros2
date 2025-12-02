@@ -1,0 +1,1 @@
+float32 swaying_duration

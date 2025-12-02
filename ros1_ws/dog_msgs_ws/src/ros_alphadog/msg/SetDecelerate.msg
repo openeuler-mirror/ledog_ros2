@@ -1,0 +1,2 @@
+float32 decelerate_time
+float32 decelerate_duration

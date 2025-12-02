@@ -1,0 +1,8 @@
+#goal definition
+uint16 action_id
+---
+#result definition
+int16 result
+---
+#feedback
+std_msgs/Empty reserved

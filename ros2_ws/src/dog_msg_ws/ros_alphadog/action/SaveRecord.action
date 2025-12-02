@@ -1,0 +1,10 @@
+#goal definition
+string name
+bool save
+---
+#result definition
+int16 result
+uint16 action_id
+---
+#feedback
+std_msgs/Empty reserved

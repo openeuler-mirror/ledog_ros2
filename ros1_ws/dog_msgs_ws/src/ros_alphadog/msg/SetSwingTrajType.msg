@@ -1,0 +1,1 @@
+int32 swing_traj_type

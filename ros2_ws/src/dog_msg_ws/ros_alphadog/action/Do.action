@@ -1,0 +1,8 @@
+#goal definition
+uint16 action_id
+---
+#result definition
+uint16 result
+---
+#feedback
+float32 progress

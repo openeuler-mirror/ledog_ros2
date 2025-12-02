@@ -1,0 +1,10 @@
+float32    gait_duration
+float32[4] stand_offsets
+float32[4] stand_duration
+uint16   iters
+float32[4] foot_roll
+float32[4] foot_height
+geometry_msgs/Point[4] model_scale
+ros_alphadog/BodyTrajectory[] traj
+---
+int16 result

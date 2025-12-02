@@ -1,0 +1,4 @@
+uint16 free_leg
+ros_alphadog/RobotTrajectory[] traj
+---
+int16 result

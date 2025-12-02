@@ -1,0 +1,6 @@
+string name
+bool save
+int16 mode
+---
+int16 result
+uint16 action_id

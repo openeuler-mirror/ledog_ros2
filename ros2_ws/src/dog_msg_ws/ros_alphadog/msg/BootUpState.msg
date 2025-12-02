@@ -1,0 +1,5 @@
+bool start
+bool finish
+float32 progress
+builtin_interfaces/Time start_time
+builtin_interfaces/Time finish_time
