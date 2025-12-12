@@ -45,10 +45,11 @@ def generate_launch_description():
     # --- 节点 1: joy_node ---
     # 负责读取手柄的物理输入并发布 /joy 话题
     joy_node = Node(
-        package="joy", 
-        executable="joy_node", 
+        package="joy_linux", 
+        executable="joy_linux_node", 
         name="joy_node", 
-        parameters=[{'use_sim_time': use_sim_time}],
+        parameters=[{'device_name': '/dev/input/js0',
+            'use_sim_time': use_sim_time}],
     )
 
     # --- 节点 2: servo_node ---
