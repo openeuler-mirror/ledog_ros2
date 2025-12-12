@@ -5,3 +5,6 @@
 [submodule "ros2_ws/src/pymoveit2"]
 	path = ros2_ws/src/pymoveit2
 	url = https://github.com/AndrejOrsula/pymoveit2.git
+[submodule "ros2_ws/src/topic_based_ros2_control"]
+	path = ros2_ws/src/topic_based_ros2_control
+	url = https://github.com/PickNikRobotics/topic_based_ros2_control
