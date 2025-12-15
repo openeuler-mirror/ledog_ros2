@@ -67,13 +67,13 @@ tmux send-keys -t $SESSION_NAME:0.0 "ros2 launch joystick_alphadog_with_so101_se
 tmux split-window -h -t $SESSION_NAME:0.0 -c $REPO_PATH
 
 tmux send-keys -t $SESSION_NAME:0.1 "echo '启动 ROS 1 网桥... (等待 ROS 2 节点启动)'" C-m
-tmux send-keys -t $SESSION_NAME:0.1 "sleep 5" C-m
+tmux send-keys -t $SESSION_NAME:0.1 "sleep 25" C-m
 
 # 设置混合环境 (动态 shell)
 tmux send-keys -t $SESSION_NAME:0.1 "source ${ROS1_WS_PATH}/devel/setup.${SETUP_EXT}" C-m
 tmux send-keys -t $SESSION_NAME:0.1 "source ${ROS2_WS_PATH}/install/setup.${SETUP_EXT}" C-m
 
-tmux send-keys -t $SESSION_NAME:0.1 "LD_LIBRARY_PATH=/opt/ros/noetic/lib:\$LD_LIBRARY_PATH ros2 run ros1_bridge dynamic_bridge --bridge-all-topics" C-m
+tmux send-keys -t $SESSION_NAME:0.1 "LD_LIBRARY_PATH=/opt/ros/noetic/lib:\$LD_LIBRARY_PATH ros2 launch joystick_alphadog_with_so101_servo start_static_bridge.launch.py" C-m
 
 # -----------------------------------------------------------------
 # 聚焦到左侧窗格

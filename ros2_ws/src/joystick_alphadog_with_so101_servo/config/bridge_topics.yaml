@@ -1,0 +1,25 @@
+# config/bridge_topics.yaml
+
+# 1. 话题桥接 (ROS 2 <-> ROS 1)
+topics:
+  - topic: /alphadog_node/set_velocity
+    type: ros_alphadog/msg/SetVelocity
+    queue_size: 10
+  - topic: /alphadog_node/set_rpy
+    type: ros_alphadog/msg/SetRpy
+    queue_size: 10
+  - topic: /alphadog_node/robot_ready
+    type: ros_alphadog/msg/RobotReady
+    queue_size: 10
+  - topic: /alphadog_node/dog_ctrl_state
+    type: ros_alphadog/msg/DogCtrlStateStamped
+    queue_size: 10
+  - topic: /alphadog_node/body_status
+    type: ros_alphadog/msg/BodyStatusStamped
+    queue_size: 10
+
+# 2. 服务桥接 (ROS 1 -> ROS 2)
+services_1_to_2: []
+
+# 3. 服务桥接 (ROS 2 -> ROS 1)
+services_2_to_1: []
