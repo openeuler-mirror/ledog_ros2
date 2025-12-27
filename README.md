@@ -4,6 +4,9 @@
 
 本仓库针对蔚蓝智能科技（weilan）的 AlphaDog Dev 开发者版本，并集成了 SO-101 机械臂。仓库旨在解决在 **Orange Pi AI Pro(20T) 香橙派** 运行 **openEuler Embedded 24.03** 系统上，使用 ROS 2 Humble 环境进行统一控制的需求。
 
+![侧视图](./doc/pictures/side_view.jpeg "LeDog")
+![顶视图](./doc/pictures/top_view.jpeg "LeDog")
+
 核心解决方案是利用 `ros1_bridge`，将机器狗自带的、闭源的 ROS 1 环境与本地的 ROS 2 Humble 环境无缝打通。这使得开发者可以使用最新的 ROS 2 工具链（joystick）同时驱动 ROS 1 的机器狗底盘和 ROS 2 的 SO-101 机械臂（如 MoveIt 2），完成遥操作采集数据。
 
 > ⚠️ **警告**：本系统环境为 openEuler Embedded (BusyBox)，**严禁执行 `dnf update`**，否则可能导致系统核心损坏。
@@ -85,6 +88,11 @@ git submodule update --init --recursive
 
 # 安装 python pkg 依赖
 pip install feetech-servo-sdk deepdiff tqdm
+
+# 安装 ros2 相关依赖包
+mv src/ros1_bridge ./
+rosdepc install --from-paths src --ignore-src -y
+mv ros1_bridge ./src/
 ```
 
 #### **步骤 2: 编译 ROS 1 工作区**
@@ -97,7 +105,7 @@ source /opt/ros/noetic/setup.bash
 
 # 2. 编译
 cd ros1_ws/dog_msgs_ws
-catkin_make
+catkin_make -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 ```
 #### **步骤 3: 编译 ROS 2 工作区（不含 Bridge）**
 
@@ -110,7 +118,7 @@ source /opt/ros/humble/setup.bash
 
 # 2. 编译 (跳过 bridge，ros1_bridge 需要在加载双环境后最后单独编译)
 cd ros2_ws
-colcon build --symlink-install --packages-skip ros1_bridge
+colcon build --symlink-install --packages-skip ros1_bridge -DBUILD_TESTING=OFF
 ```
 
 #### **步骤 4: 编译 `ros1_bridge`**

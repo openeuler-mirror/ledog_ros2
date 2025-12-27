@@ -28,16 +28,38 @@ EOF'
 
 ```bash
 sudo dnf clean all && sudo dnf makecache
-sudo dnf install -y ros-humble-ros-base \
-ros-humble-xacro \
-ros-humble-controller-manager \
-ros-humble-ros2-control \
-ros-humble-ros2-controllers \
-ros-humble-moveit-configs-utils \
-ros-humble-moveit-ros-move-group \
-ros-humble-moveit-planners-ompl \
-ros-humble-joy \
-ros-humble-moveit-servo
+sudo dnf install -y ros-humble-ros-base
+```
+
+### 1.3 pip 安装 ROS colcon 等依赖
+
+如果使用非root的普通用户安装则需要先配置目录权限:
+
+```bash
+sudo chmod -R a+rX /usr/local/lib/python3.11/site-packages/
+```
+
+之后再执行pip以来的安装:
+
+```bash
+pip install -U colcon-common-extensions rosdepc
+```
+
+`rosdepc` 是鱼香ros开发的适用与国内网络环境的rosdep替代品.使用前先进行系统伪装和权限配置:
+
+```bash
+export ROS_OS_OVERRIDE=rhel:8
+sudo chmod -R a+rx /usr/local/bin/
+```
+
+使用方法与 `rosdep` 没有区别
+
+```bash
+sudo rosdepc init
+rosdepc update
+
+# 安装ros pkg依赖方法:
+rosdepc install --from-paths src --ignore-src -y
 ```
 
 ## 2. 安装 ROS 1 Noetic
@@ -61,7 +83,20 @@ EOF'
 
 ```bash
 sudo dnf clean all && sudo dnf makecache
-sudo dnf install -y ros-noetic-*
+sudo dnf install -y ros-noetic-* --skip-broken
+```
+
+### 2.3 安装 Noetic catkin 相关组件
+
+```bash
+sudo dnf install python3-catkin_pkg
+
+# 创建软链接
+cd /usr/bin
+for file in python3-catkin*; do
+  # ${file#python3-} 的意思是去掉文件名开头的 "python3-"
+  sudo ln -s "$file" "${file#python3-}"
+done
 ```
 
 ## 3. 系统环境与依赖修复 (关键步骤)
