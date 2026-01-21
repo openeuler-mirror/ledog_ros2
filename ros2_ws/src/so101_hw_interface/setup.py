@@ -32,9 +32,9 @@ setup(
     entry_points={
         'console_scripts': [
             'so101_motor_bridge = so101_hw_interface.motor_bridge:main',
-            'so101_calibrate = so101_hw_interface.calibrate_arm:main',
             'so101_read_steps = so101_hw_interface.read_motor_steps:main',
             'so101_leader_pub = so101_hw_interface.leader_arm_pub:main',
+            'so101_calibrate_arm = so101_hw_interface.so101_calibrate_arm:main',
         ],
     },
 )

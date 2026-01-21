@@ -43,6 +43,7 @@ except ImportError:  # create stub
 
 from so101_hw_interface.motors.feetech.feetech import FeetechMotorsBus, OperatingMode
 from so101_hw_interface.motors import Motor, MotorNormMode, MotorCalibration
+from so101_hw_interface.calibration import load_calibration
 
 PORT_DEFAULT = "/dev/ttyACM0"
 
@@ -64,12 +65,7 @@ class MotorBridge(Node):
         super().__init__("so101_motor_bridge")
         # Declare parameters so they can be overridden from launch/CLI
         self.declare_parameter("port", PORT_DEFAULT)
-        self.declare_parameter("calib_file", str(CALIB_PATH)) 
-        
-        self.declare_parameter('calibrate', False)
-        self.is_calibrate_mode = self.get_parameter('calibrate').get_parameter_value().bool_value
-        if self.is_calibrate_mode:
-            self.get_logger().warn(">>> 节点以 [校准模式] 启动 <<<")
+        self.declare_parameter("calib_file", str(CALIB_PATH))
 
         port = self.get_parameter("port").get_parameter_value().string_value
         if not port:
@@ -201,150 +197,28 @@ class MotorBridge(Node):
         self.get_logger().info("Motor bridge 节点启动成功。")
 
     # ---------------------------------------------------------------------
-    # 校准辅助函数
+    # Calibration helper functions
     # ---------------------------------------------------------------------
 
-    def _save_calibration(self, calibration_data: dict[str, MotorCalibration]):
-        """将完整的校准数据保存到 JSON 文件"""
-        data_to_save = {
-            name: {
-                "id": cal.id,
-                "drive_mode": cal.drive_mode,
-                "homing_offset": cal.homing_offset,
-                "range_min": cal.range_min,
-                "range_max": cal.range_max,
-            }
-            for name, cal in calibration_data.items()
-        }
-        
-        try:
-            CALIB_PATH.parent.mkdir(parents=True, exist_ok=True)
-            with open(CALIB_PATH, 'w') as f:
-                json.dump(data_to_save, f, indent=4)
-            self.get_logger().info(f"校准数据已保存到: {CALIB_PATH}")
-        except Exception as e:
-            self.get_logger().error(f"无法保存校准文件: {e}")
-
-    def _run_calibration(self) -> dict[str, MotorCalibration] | None:
-        """运行交互式校准程序以查找 Homing Offsets 和 Ranges"""
-        self.get_logger().info("\n--- 开始新的 Follower 臂校准 ---")
-        self.get_logger().info("!!! 注意: 此过程需要用户交互输入 !!!")
-        try:
-            self.bus.disable_torque()
-            for motor_name in self.joint_names:
-                self.bus.write("Operating_Mode", motor_name, OperatingMode.POSITION.value)
-            self.get_logger().info("所有电机已设置为位置模式。")
-
-            # 1. 捕获 Homing Offsets
-            input(">>> (1/2) 请用手将 Follower 臂移动到其运动范围的【中间位置】, 然后按 ENTER ...")
-            sys.stdout.flush() # 强制刷新
-            homing_offsets = self.bus.set_half_turn_homings()
-            self.get_logger().info(f"成功捕获 Homing Offsets: {homing_offsets}")
-
-            # 2. 捕获 Ranges
-            full_turn_motor = "5" 
-            unknown_range_motors = [
-                name for name in self.joint_names if name != full_turn_motor
-            ]
-            
-            print(f"\n>>> (2/2) 现在, 请【依次】将【除 '{full_turn_motor}' 之外的所有】关节移动到它们的【最小值和最大值】。\n 完成后按 ENTER 停止记录...")
-
-            range_mins, range_maxes = self.bus.record_ranges_of_motion(unknown_range_motors)
-
-            range_mins[full_turn_motor] = 0
-            range_maxes[full_turn_motor] = 4095
-            
-            self.get_logger().info(f"记录的相对 Range Mins: {range_mins}")
-            self.get_logger().info(f"记录的相对 Range Maxes: {range_maxes}")
-
-            full_calibration_data = {}
-            for motor_name, m in self.bus.motors.items():
-                full_calibration_data[motor_name] = MotorCalibration(
-                    id=m.id,
-                    drive_mode=0,
-                    homing_offset=homing_offsets[motor_name],
-                    range_min=range_mins[motor_name], 
-                    range_max=range_maxes[motor_name], 
-                )
-            
-            self.get_logger().info(f"转换后的 (相对) Raw Range Mins: { {k: v.range_min for k, v in full_calibration_data.items()} }")
-            self.get_logger().info(f"转换后的 (相对) Raw Range Maxes: { {k: v.range_max for k, v in full_calibration_data.items()} }")
-
-            # 5. 将校准数据写入电机固件
-            self.get_logger().info("正在将完整校准数据写入电机固件...")
-            self.bus.write_calibration(full_calibration_data) 
-            self.get_logger().info("校准数据已写入电机。")
-
-            # 6. 保存到本地文件
-            self._save_calibration(full_calibration_data)
-            
-            return full_calibration_data
-            
-        except Exception as e:
-            self.get_logger().error(f"校准过程中出错: {e}")
-            import traceback
-            self.get_logger().error(traceback.format_exc())
-            return None
-
     def _load_or_run_calibration(self) -> bool:
-        """
-        - 如果 'calibrate' 参数为 True, 强制运行交互式校准。
-        - 否则 (默认), 自动加载校准文件。
-        - 如果文件不存在, 打印错误并失败。
-        """
-        
-        # 模式 1: 强制校准 (用于手动运行)
-        if self.is_calibrate_mode:
-            self.get_logger().info("--- 运行交互式校准 (Follower) ---")
-            self.calibration_data = self._run_calibration()
-            if self.calibration_data is None:
-                self.get_logger().error("交互式校准失败。")
-                return False
-            self.get_logger().info("交互式校准成功。")
-            return True # 校准成功
-
-        # 模式 2: 自动加载 (用于 Launch 文件)
-        
-        # 检查 calib_file 参数, 但优先使用 CALIB_PATH
-        param_path_str = self.get_parameter("calib_file").get_parameter_value().string_value
-        use_path = CALIB_PATH
-        if param_path_str != str(CALIB_PATH) and ".yaml" in param_path_str:
-             self.get_logger().warn(f"检测到参数指定了旧的 YAML 校准文件 ({param_path_str})。")
-             self.get_logger().warn(f"将【忽略】此参数，并优先使用 JSON 校准：{CALIB_PATH}")
-        
-        if use_path.is_file():
-            self.get_logger().info(f"找到校准文件: {use_path}。将自动加载此文件。")
+        """Load calibration from file."""
+        if CALIB_PATH.is_file():
+            self.get_logger().info(f"Found calibration file: {CALIB_PATH}. Auto-loading.")
             try:
-                with open(use_path, 'r') as f:
-                    loaded_data = json.load(f) # 这是一个 dict[str, dict]
-                
-                self.calibration_data = {}
-                for name, data_dict in loaded_data.items():
-                    if name in self.joint_names: 
-                        self.calibration_data[name] = MotorCalibration(**data_dict) # 实例化
-                
-                if (not all(j in self.calibration_data for j in self.joint_names)):
-                     self.get_logger().error("校准文件无效或不完整。请删除旧文件并运行手动校准。")
-                     self.get_logger().error("  (在 OPi 上运行) ros2 run so101_hw_interface so101_motor_bridge --ros-args -p calibrate:=True")
-                     return False
-                else:
-                    self.get_logger().info("已从文件加载校准数据。")
-                    self.get_logger().info("正在将加载的校准数据写入电机固件...")
-                    self.bus.write_calibration(self.calibration_data)
-                    self.get_logger().info("校准数据已写入电机。")
-                    return True
+                self.calibration_data = load_calibration(CALIB_PATH, self.joint_names, self.get_logger())
+                self.get_logger().info("Writing loaded calibration to motor firmware...")
+                self.bus.write_calibration(self.calibration_data)
+                self.get_logger().info("Calibration written to motors.")
+                return True
             except Exception as e:
-                self.get_logger().error(f"加载/写入校准文件失败 ({e})。")
-                self.get_logger().error("请删除损坏的文件并运行手动校准:")
-                self.get_logger().error("  (在 OPi 上运行) ros2 run so101_hw_interface so101_motor_bridge --ros-args -p calibrate:=True")
+                self.get_logger().error(f"Failed to load/write calibration ({e}).")
+                self.get_logger().error("Run calibration tool:")
+                self.get_logger().error("  ros2 run so101_hw_interface so101_calibrate_arm --arm follower --port /dev/ttyACM0")
                 return False
-        
-        # 模式 2 (续): 文件未找到
         else:
-            self.get_logger().error(f"未找到校准文件: {use_path}")
-            self.get_logger().error("请在【单独的终端中】运行此节点以执行交互式校准:")
-            self.get_logger().error("  (在 OPi 上运行) ros2 run so101_hw_interface so101_motor_bridge --ros-args -p calibrate:=True")
-            self.get_logger().error("校准完成后, 重新启动 launch 文件。")
+            self.get_logger().error(f"Calibration file not found: {CALIB_PATH}")
+            self.get_logger().error("Run calibration tool first:")
+            self.get_logger().error("  ros2 run so101_hw_interface so101_calibrate_arm --arm follower --port /dev/ttyACM0")
             return False
 
 

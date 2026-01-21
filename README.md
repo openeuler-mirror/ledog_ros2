@@ -215,10 +215,23 @@ ros2 run ros1_bridge dynamic_bridge --bridge-all-topics
 
 ### **5.4 机械臂校准 (调试)**
 
-如果需要对 Follower 臂进行电机零位校准，请使用以下命令：
+使用统一的校准工具来校准 Leader 或 Follower 臂:
 
+**校准 Follower 臂** (默认):
 ```bash
-ros2 run so101_hw_interface so101_motor_bridge --ros-args -p calibrate:=True
+ros2 run so101_hw_interface so101_calibrate_arm
+# 或明确指定
+ros2 run so101_hw_interface so101_calibrate_arm --arm follower
+```
+
+**校准 Leader 臂**:
+```bash
+ros2 run so101_hw_interface so101_calibrate_arm --arm leader
+```
+
+**自定义串口**:
+```bash
+ros2 run so101_hw_interface so101_calibrate_arm --arm leader --port /dev/ttyACM0
 ```
 
 
