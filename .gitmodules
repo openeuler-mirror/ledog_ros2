@@ -8,3 +8,6 @@
 [submodule "ros2_ws/src/topic_based_ros2_control"]
 	path = ros2_ws/src/topic_based_ros2_control
 	url = https://github.com/PickNikRobotics/topic_based_ros2_control
+[submodule "ros2_ws/src/so101_hardware_cpp/FTServo_Linux"]
+	path = ros2_ws/src/so101_hardware_cpp/FTServo_Linux
+	url = git@github.com:ftservo/FTServo_Linux.git
