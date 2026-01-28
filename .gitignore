@@ -16,3 +16,8 @@ __pycache__/
 */*.bak
 
 .idea/
+
+.claude/
+AGENTS.md
+CLAUDE.md
+openspec/

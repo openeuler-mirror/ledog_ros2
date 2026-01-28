@@ -35,6 +35,7 @@ setup(
             'so101_read_steps = so101_hw_interface.read_motor_steps:main',
             'so101_leader_pub = so101_hw_interface.leader_arm_pub:main',
             'so101_calibrate_arm = so101_hw_interface.so101_calibrate_arm:main',
+            'so101_calibration_service = so101_hw_interface.calibration_service:main',
         ],
     },
 )
